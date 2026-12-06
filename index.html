@@ -1,0 +1,509 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Construcción | CET-1 IPN</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;background:#f4f3f4;color:#292929}
+header{background:#650b32;color:white;padding:22px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:22px;font-weight:bold}
+.logo span{color:#e8bdce}
+nav a{color:white;text-decoration:none;margin:9px;font-size:14px}
+nav a:hover{color:#e8bdce}
+.hero{min-height:490px;background:linear-gradient(#35051fc9,#35051fbd),url("https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=1600") center/cover;display:flex;align-items:center;justify-content:center;text-align:center;color:white;padding:40px 20px}
+.hero h1{font-size:46px;margin-bottom:20px}
+.hero p{font-size:18px;line-height:1.7;max-width:750px;margin:auto}
+.btn{display:inline-block;background:#a51c51;color:white;padding:14px 25px;text-decoration:none;border-radius:5px;margin-top:25px;cursor:pointer;border:0}
+.btn:hover{background:#86143e}
+section{padding:65px 8%}
+.titulo{text-align:center;color:#650b32;font-size:32px;margin-bottom:20px}
+.descripcion{text-align:center;max-width:850px;margin:0 auto 35px;line-height:1.8;color:#555}
+.sobre{background:white}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
+.dos img{width:100%;border-radius:12px}
+.dos p{line-height:1.8;margin-top:15px}
+.niveles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:25px}
+.nivel{background:white;padding:25px;border-radius:12px;box-shadow:0 3px 14px #00000012}
+.nivel h3{color:#650b32;margin-bottom:12px}
+.nivel p{line-height:1.7;color:#555}
+.materias{background:#f1eaf0}
+.grupo{margin-bottom:48px}
+.grupo h3{color:#650b32;font-size:23px;margin-bottom:10px}
+.grupo>p{color:#666;margin-bottom:20px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.materia{background:white;border-radius:10px;padding:23px;border-bottom:5px solid #650b32;box-shadow:0 3px 12px #00000012;cursor:pointer;transition:.25s}
+.materia:hover{transform:translateY(-6px);box-shadow:0 8px 20px #00000020}
+.materia .numero{color:#a51c51;font-size:12px;font-weight:bold;letter-spacing:1px}
+.materia h4{color:#650b32;font-size:17px;margin:12px 0}
+.materia p{font-size:13px;color:#666;line-height:1.5}
+.materia button{margin-top:15px;background:#650b32;color:white;border:0;border-radius:5px;padding:10px 15px;cursor:pointer}
+.optativas .materia{border-bottom-color:#bd8b24}
+.fisica .materia{border-bottom-color:#327b9b}
+.dibujo .materia{border-bottom-color:#327b9b}
+.proyectos{background:white}
+.proyectos .niveles{margin-top:30px}
+.proyectos .nivel{border-left:5px solid #650b32}
+.contacto{background:#650b32;color:white;text-align:center}
+.contacto .titulo{color:white}
+.contacto p{line-height:1.8;margin:12px}
+.contacto a{color:white}
+footer{background:#35051f;color:white;text-align:center;padding:25px;line-height:1.8;font-size:13px}
+
+/* VENTANA DE CADA MATERIA */
+.modal{display:none;position:fixed;inset:0;background:#160812c9;z-index:1000;overflow-y:auto;padding:25px}
+.modal-contenido{background:white;max-width:800px;margin:35px auto;border-radius:14px;overflow:hidden}
+.modal-cabecera{background:#650b32;color:white;padding:30px}
+.modal-cabecera h2{font-size:27px;margin-bottom:10px}
+.modal-cuerpo{padding:30px}
+.modal-cuerpo h3{color:#650b32;margin:23px 0 10px}
+.modal-cuerpo p,.modal-cuerpo li{line-height:1.8;color:#555}
+.modal-cuerpo ul{padding-left:22px}
+.cerrar{float:right;background:white;color:#650b32;border:0;border-radius:5px;padding:9px 15px;cursor:pointer;font-weight:bold}
+.aplicacion{background:#f5eaf0;padding:20px;border-radius:9px;margin-top:20px}
+@media(max-width:700px){
+header{justify-content:center}
+nav{text-align:center}
+nav a{display:inline-block}
+.hero h1{font-size:34px}
+.dos{grid-template-columns:1fr}
+section{padding:50px 6%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">CET-1 <span>| CONSTRUCCIÓN</span></div>
+<nav>
+<a href="#inicio">Inicio</a>
+<a href="#carrera">Carrera</a>
+<a href="#materias">Materias</a>
+<a href="#proyectos">Proyectos</a>
+<a href="#contacto">Contacto</a>
+</nav>
+</header>
+
+<div class="hero" id="inicio">
+<div>
+<h1>CONSTRUYENDO EL FUTURO</h1>
+<p>Descubre el mundo de la construcción, la arquitectura,
+las estructuras y la tecnología a través de la formación
+del Instituto Politécnico Nacional.</p>
+<a class="btn" href="#materias">EXPLORAR MATERIAS</a>
+</div>
+</div>
+
+<section class="sobre" id="carrera">
+<h2 class="titulo">LA CARRERA DE CONSTRUCCIÓN</h2>
+<p class="descripcion">
+La formación técnica en sistemas constructivos combina
+conocimientos científicos, tecnológicos y prácticos para
+participar en el diseño, representación, análisis y desarrollo
+de proyectos de construcción.
+</p>
+
+<div class="dos">
+<img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=900" alt="Proyecto arquitectónico">
+<div>
+<h2 style="color:#650b32">Técnico en Sistemas Constructivos Asistidos por Computadora</h2>
+<p>Esta carrera pertenece al Centro de Estudios Tecnológicos No. 1
+"Walter Cross Buchanan" del Instituto Politécnico Nacional.</p>
+<p>Durante la formación se desarrollan conocimientos de dibujo
+técnico, representación arquitectónica, instalaciones, estructuras,
+materiales, costos y procesos constructivos.</p>
+<p>El objetivo es comprender cómo se desarrolla un proyecto
+constructivo desde su representación hasta su ejecución.</p>
+</div>
+</div>
+</section>
+
+<section>
+<h2 class="titulo">¿QUÉ APRENDERÁS?</h2>
+<p class="descripcion">La formación integra diferentes conocimientos que permiten
+comprender y desarrollar proyectos de construcción.</p>
+<div class="niveles">
+<div class="nivel"><h3>Diseño y representación</h3><p>Interpretación de planos, dibujo técnico, diseño arquitectónico y representación digital.</p></div>
+<div class="nivel"><h3>Estructuras</h3><p>Análisis de fuerzas, momentos, elementos estructurales, cimentaciones y techumbres.</p></div>
+<div class="nivel"><h3>Instalaciones</h3><p>Diseño y representación de instalaciones hidráulicas, sanitarias, eléctricas y de gas.</p></div>
+<div class="nivel"><h3>Administración de obra</h3><p>Presupuestos, costos, cuantificaciones, supervisión y programación de actividades.</p></div>
+</div>
+</section>
+
+<section class="materias" id="materias">
+<h2 class="titulo">UNIDADES DE APRENDIZAJE</h2>
+<p class="descripcion">
+Explora las materias de la formación profesional y las asignaturas
+seleccionadas de dibujo técnico y física. Haz clic en cualquier
+materia para conocer su contenido y aplicación en la construcción.
+</p>
+
+<div id="contenedorMaterias"></div>
+</section>
+
+<section class="proyectos" id="proyectos">
+<h2 class="titulo">EL MUNDO DE LA CONSTRUCCIÓN</h2>
+<p class="descripcion">Los conocimientos de la carrera se aplican en diferentes
+proyectos y actividades del sector constructivo.</p>
+<div class="niveles">
+<div class="nivel"><h3>Vivienda</h3><p>Diseño, planos, instalaciones y construcción de casas habitación.</p></div>
+<div class="nivel"><h3>Edificaciones</h3><p>Desarrollo de edificios, estructuras, losas y sistemas de techumbre.</p></div>
+<div class="nivel"><h3>Infraestructura</h3><p>Trabajos de topografía, levantamientos y análisis del terreno.</p></div>
+<div class="nivel"><h3>Presupuestos</h3><p>Cuantificación de materiales, análisis de precios y control económico.</p></div>
+</div>
+</section>
+
+<section class="contacto" id="contacto">
+<h2 class="titulo">CET-1 WALTER CROSS BUCHANAN</h2>
+<p>Instituto Politécnico Nacional</p>
+<p>Centro de Estudios Tecnológicos No. 1</p>
+<a class="btn" href="https://www.cet1.ipn.mx/" target="_blank">VISITAR SITIO OFICIAL</a>
+</section>
+
+<footer>
+<p>INSTITUTO POLITÉCNICO NACIONAL | CET-1</p>
+<p>TÉCNICO EN SISTEMAS CONSTRUCTIVOS ASISTIDOS POR COMPUTADORA</p>
+<p>© 2026 | CONSTRUCCIÓN Y TECNOLOGÍA PARA EL FUTURO</p>
+</footer>
+
+<!-- VENTANA DE INFORMACIÓN -->
+<div class="modal" id="modal">
+<div class="modal-contenido">
+<div class="modal-cabecera">
+<button class="cerrar" onclick="cerrarModal()">CERRAR ✕</button>
+<p id="modalNivel"></p>
+<h2 id="modalTitulo"></h2>
+<p>Conoce la materia y su aplicación profesional.</p>
+</div>
+<div class="modal-cuerpo">
+<h3>¿De qué trata esta materia?</h3>
+<p id="modalDescripcion"></p>
+
+<h3>Temas principales</h3>
+<ul id="modalTemas"></ul>
+
+<div class="aplicacion">
+<h3>¿Cómo se aplica en la construcción?</h3>
+<p id="modalAplicacion"></p>
+</div>
+
+<h3>Ejemplo práctico</h3>
+<p id="modalEjemplo"></p>
+</div>
+</div>
+</div>
+
+<script>
+const grupos = [
+
+{
+nombre:"MATERIAS DE FORMACIÓN PROFESIONAL",
+descripcion:"Asignaturas enfocadas directamente en los conocimientos técnicos de la construcción.",
+clase:"",
+materias:[
+{
+nombre:"Losas y Techumbres",
+nivel:"Cuarto nivel",
+descripcion:"Estudia los sistemas que permiten cubrir y proteger los espacios de una edificación. Analiza cómo trabajan las losas y las techumbres para soportar y transmitir las cargas.",
+temas:["Tipos de losas y techumbres","Elementos estructurales","Cargas permanentes y variables","Sistemas de apoyo","Materiales y procedimientos constructivos"],
+aplicacion:"Permite comprender cómo se diseñan y construyen las cubiertas de viviendas, edificios y otras estructuras.",
+ejemplo:"Identificar los elementos de una losa de concreto armado y representar su distribución estructural."
+},
+{
+nombre:"Costos de Obra",
+nivel:"Quinto nivel",
+descripcion:"Se enfoca en determinar cuánto cuesta realizar una construcción mediante el análisis de materiales, mano de obra, maquinaria, herramientas y otros recursos.",
+temas:["Números generadores","Cuantificación de volúmenes","Análisis de precios unitarios","Matrices de materiales","Mano de obra y maquinaria","Presupuestos de obra","Costos directos e indirectos"],
+aplicacion:"Permite elaborar presupuestos y calcular los recursos económicos necesarios para ejecutar una obra.",
+ejemplo:"Calcular el costo de construir un metro cuadrado de muro de tabique mediante una matriz de precio unitario."
+},
+{
+nombre:"Supervisión de Obra",
+nivel:"Sexto nivel",
+descripcion:"Estudia las actividades necesarias para verificar que una obra se ejecute de acuerdo con los planos, especificaciones, procedimientos y condiciones de calidad establecidas.",
+temas:["Control de calidad","Bitácora de obra","Avances físicos","Revisión de trabajos","Seguridad en obra","Organización de personal","Verificación de materiales"],
+aplicacion:"Ayuda a controlar los trabajos realizados en una construcción y detectar errores durante su ejecución.",
+ejemplo:"Supervisar la colocación de acero de refuerzo y verificar que coincida con los planos estructurales."
+},
+{
+nombre:"Instalaciones Hidrosanitarias",
+nivel:"Cuarto nivel",
+descripcion:"Estudia los sistemas de distribución de agua potable y desalojo de aguas residuales y pluviales dentro de las edificaciones.",
+temas:["Instalación hidráulica","Instalación sanitaria","Tuberías y conexiones","Diámetros y pendientes","Registros sanitarios","Bajadas de aguas pluviales","Simbología y planos"],
+aplicacion:"Permite proyectar las redes de agua y drenaje necesarias para el funcionamiento de una vivienda o edificio.",
+ejemplo:"Elaborar el plano sanitario de una casa habitación, conectando muebles de baño y cocina con registros y albañal."
+},
+{
+nombre:"Instalaciones Eléctricas y Energías Limpias",
+nivel:"Quinto nivel",
+descripcion:"Aborda la distribución de energía eléctrica en las edificaciones y el conocimiento de alternativas de aprovechamiento energético.",
+temas:["Circuitos eléctricos","Conductores","Interruptores y contactos","Tableros eléctricos","Protecciones","Simbología eléctrica","Energía solar y alternativas limpias"],
+aplicacion:"Se utiliza para representar y organizar las instalaciones eléctricas de una edificación, considerando seguridad y funcionamiento.",
+ejemplo:"Elaborar un plano eléctrico residencial con luminarias, apagadores, contactos y circuitos."
+},
+{
+nombre:"Topografía y Equipo Digital",
+nivel:"Sexto nivel",
+descripcion:"Estudia los procedimientos para medir, representar y analizar las características de un terreno utilizando instrumentos y herramientas digitales.",
+temas:["Levantamientos topográficos","Medición de distancias y ángulos","Niveles y desniveles","Coordenadas","Representación del terreno","Instrumentos topográficos","Herramientas digitales"],
+aplicacion:"Permite conocer las dimensiones, elevaciones y características de un terreno antes de comenzar una construcción.",
+ejemplo:"Realizar el levantamiento de un lote para determinar sus dimensiones y niveles."
+},
+{
+nombre:"Elementos Arquitectónicos de Obra Negra",
+nivel:"Tercer nivel",
+descripcion:"Estudia los elementos que forman parte de la estructura y construcción inicial de una edificación, antes de los acabados.",
+temas:["Cimentaciones","Muros","Castillos","Columnas","Trabes","Losas","Materiales de construcción","Procedimientos de obra negra"],
+aplicacion:"Ayuda a reconocer y comprender los componentes básicos que dan forma y soporte a una construcción.",
+ejemplo:"Identificar los elementos de obra negra de una vivienda y representar su disposición."
+},
+{
+nombre:"Planos Arquitectónicos",
+nivel:"Cuarto nivel",
+descripcion:"Se enfoca en la representación gráfica de los espacios y características de una edificación mediante planos técnicos.",
+temas:["Plantas arquitectónicas","Fachadas","Cortes","Acotaciones","Ejes","Escalas","Simbología arquitectónica","Distribución de espacios"],
+aplicacion:"Permite comunicar gráficamente las características, dimensiones y distribución de una construcción.",
+ejemplo:"Elaborar la planta arquitectónica, dos fachadas y cortes de una casa habitación."
+},
+{
+nombre:"Dibujo Arquitectónico",
+nivel:"Quinto nivel",
+descripcion:"Desarrolla habilidades para representar gráficamente proyectos arquitectónicos con precisión y claridad, utilizando técnicas de dibujo.",
+temas:["Representación arquitectónica","Detalles constructivos","Escalas de dibujo","Simbología","Rotulación","Representación de elementos","Dibujo asistido por computadora"],
+aplicacion:"Se utiliza para elaborar representaciones técnicas que facilitan la interpretación y desarrollo de proyectos.",
+ejemplo:"Representar una vivienda mediante planos arquitectónicos digitales con sus respectivas cotas."
+},
+{
+nombre:"Recubrimientos Interiores y Exteriores",
+nivel:"Sexto nivel",
+descripcion:"Estudia los materiales y procedimientos utilizados para proteger, revestir y dar acabado a las superficies de una construcción.",
+temas:["Aplanados","Pinturas","Azulejos y losetas","Recubrimientos de muros","Acabados de pisos","Materiales y adhesivos","Procedimientos de colocación"],
+aplicacion:"Permite seleccionar y ejecutar los acabados que mejoran la apariencia, protección y funcionalidad de los espacios.",
+ejemplo:"Calcular los metros cuadrados de azulejo necesarios para recubrir un baño."
+},
+{
+nombre:"Dibujo de Elementos Arquitectónicos",
+nivel:"Tercer nivel",
+descripcion:"Se enfoca en la representación gráfica y técnica de los componentes que forman parte de los espacios arquitectónicos.",
+temas:["Puertas y ventanas","Escaleras","Mobiliario","Elementos arquitectónicos","Detalles y dimensiones","Simbología","Representación en planos"],
+aplicacion:"Facilita la representación detallada de los elementos que integran un proyecto arquitectónico.",
+ejemplo:"Dibujar una escalera con sus dimensiones, niveles, huellas y peraltes."
+}
+]
+},
+
+{
+nombre:"DIBUJO TÉCNICO",
+descripcion:"Materias seleccionadas del área de formación científica y tecnológica básica.",
+clase:"dibujo",
+materias:[
+{
+nombre:"Dibujo Técnico I",
+nivel:"Tercer nivel",
+descripcion:"Desarrolla las bases del dibujo técnico para representar objetos y elementos mediante procedimientos gráficos precisos.",
+temas:["Instrumentos de dibujo","Tipos de líneas","Escalas","Acotaciones","Geometría aplicada","Proyecciones","Representación técnica"],
+aplicacion:"Proporciona las bases para elaborar e interpretar planos y dibujos utilizados en proyectos constructivos.",
+ejemplo:"Representar un elemento constructivo utilizando líneas, cotas y escalas adecuadas."
+},
+{
+nombre:"Dibujo Técnico II",
+nivel:"Cuarto nivel",
+descripcion:"Profundiza en la representación técnica mediante procedimientos gráficos que permiten interpretar y comunicar formas y elementos con mayor detalle.",
+temas:["Proyecciones ortogonales","Vistas","Cortes y secciones","Perspectivas","Acotación técnica","Representación de piezas","Dibujo especializado"],
+aplicacion:"Facilita la interpretación de componentes constructivos y la elaboración de representaciones técnicas.",
+ejemplo:"Dibujar las vistas y un corte de un elemento constructivo para mostrar su geometría."
+}
+]
+},
+
+{
+nombre:"FÍSICA APLICADA A LA CONSTRUCCIÓN",
+descripcion:"Se incluyen Física I, II, III y IV, destacando los conocimientos que tienen aplicación en estructuras, instalaciones y procesos constructivos.",
+clase:"fisica",
+materias:[
+{
+nombre:"Física I",
+nivel:"Tercer nivel",
+descripcion:"Proporciona conocimientos de física que permiten comprender el comportamiento de los cuerpos y los fenómenos mecánicos presentes en la construcción.",
+temas:["Magnitudes y unidades","Vectores","Movimiento","Fuerza","Leyes de Newton","Trabajo y energía","Equilibrio mecánico"],
+aplicacion:"Ayuda a comprender cómo actúan las fuerzas sobre materiales, elementos y estructuras.",
+ejemplo:"Analizar las fuerzas que actúan sobre una carga apoyada en una estructura."
+},
+{
+nombre:"Física II",
+nivel:"Cuarto nivel",
+descripcion:"Permite profundizar en los fenómenos mecánicos y en los principios relacionados con el equilibrio, las fuerzas y sus efectos.",
+temas:["Sistemas de fuerzas","Momento de una fuerza","Brazos de palanca","Condiciones de equilibrio","Centro de gravedad","Presión","Fluidos"],
+aplicacion:"Es especialmente útil para comprender los momentos, las reacciones en apoyos y el comportamiento de elementos estructurales.",
+ejemplo:"Calcular el momento producido por una carga aplicada sobre una viga y analizar su equilibrio."
+},
+{
+nombre:"Física III",
+nivel:"Quinto nivel",
+descripcion:"Aborda fenómenos físicos que permiten comprender propiedades de los materiales, transferencia de energía y otros principios relacionados con la ingeniería.",
+temas:["Temperatura y calor","Transferencia de calor","Dilatación térmica","Propiedades físicas de la materia","Energía","Fenómenos ondulatorios"],
+aplicacion:"Ayuda a comprender el comportamiento de los materiales ante cambios de temperatura y las condiciones ambientales de las edificaciones.",
+ejemplo:"Analizar la dilatación de elementos constructivos cuando aumenta la temperatura."
+},
+{
+nombre:"Física IV",
+nivel:"Sexto nivel",
+descripcion:"Permite relacionar los fenómenos eléctricos y otros principios físicos con los sistemas tecnológicos utilizados en las edificaciones.",
+temas:["Carga eléctrica","Corriente eléctrica","Voltaje","Resistencia","Ley de Ohm","Potencia eléctrica","Circuitos eléctricos"],
+aplicacion:"Estos conocimientos son fundamentales para comprender el funcionamiento de instalaciones eléctricas y dispositivos utilizados en una construcción.",
+ejemplo:"Calcular la corriente de un circuito de iluminación residencial utilizando la Ley de Ohm."
+}
+]
+},
+
+{
+nombre:"OPTATIVAS PROFESIONALES",
+descripcion:"Son las unidades de aprendizaje optativas de los niveles tercero, cuarto, quinto y sexto que aparecen en el mapa curricular.",
+clase:"optativas",
+materias:[
+{
+nombre:"Optativa 2: Perspectiva Cónica",
+nivel:"Tercer nivel",
+descripcion:"Estudia los principios de representación tridimensional mediante la perspectiva cónica, que permite mostrar los espacios y objetos de manera visual.",
+temas:["Punto de fuga","Línea de horizonte","Perspectiva de uno y dos puntos","Profundidad","Proporciones","Representación de espacios"],
+aplicacion:"Permite representar visualmente proyectos arquitectónicos para comprender mejor su volumen y apariencia.",
+ejemplo:"Realizar una perspectiva de una habitación o de la fachada de una vivienda."
+},
+{
+nombre:"Optativa 2: Evolución de los Sistemas Constructivos",
+nivel:"Tercer nivel",
+descripcion:"Analiza los cambios que han experimentado los métodos y sistemas de construcción a través del tiempo.",
+temas:["Construcciones antiguas","Sistemas tradicionales","Materiales históricos","Evolución de estructuras","Nuevos materiales","Tecnología constructiva"],
+aplicacion:"Ayuda a comprender cómo han evolucionado las técnicas constructivas y por qué se utilizan determinados sistemas actualmente.",
+ejemplo:"Comparar una construcción tradicional de mampostería con una estructura moderna de concreto armado."
+},
+{
+nombre:"Optativa 3: Maquetas Físicas y Virtuales",
+nivel:"Cuarto nivel",
+descripcion:"Desarrolla la representación tridimensional de proyectos mediante modelos físicos elaborados con materiales y modelos digitales.",
+temas:["Escalas de representación","Modelado tridimensional","Materiales para maquetas","Volumetría","Representación digital","Presentación de proyectos"],
+aplicacion:"Permite visualizar espacios y edificaciones antes de su construcción y presentar propuestas arquitectónicas.",
+ejemplo:"Elaborar una maqueta física y una representación virtual de una casa habitación."
+},
+{
+nombre:"Optativa 3: Instalaciones de Gas y Energías Alternativas",
+nivel:"Cuarto nivel",
+descripcion:"Aborda los principios de las instalaciones de gas y el conocimiento de alternativas energéticas utilizadas en las edificaciones.",
+temas:["Redes de gas","Tuberías y conexiones","Reguladores","Ventilación","Seguridad","Energía solar térmica","Alternativas energéticas"],
+aplicacion:"Permite conocer los componentes y criterios básicos para representar y comprender estos sistemas en una edificación.",
+ejemplo:"Identificar los elementos de una instalación de gas doméstica y su ubicación en un proyecto."
+},
+{
+nombre:"Optativa 4: Innovación Tecnológica",
+nivel:"Quinto nivel",
+descripcion:"Explora herramientas, métodos y tecnologías que contribuyen a mejorar los procesos de diseño y construcción.",
+temas:["Nuevas tecnologías","Herramientas digitales","Automatización","Innovación en materiales","Modelado digital","Tecnologías constructivas"],
+aplicacion:"Ayuda a conocer soluciones tecnológicas que optimizan el diseño, la planeación y la ejecución de proyectos.",
+ejemplo:"Explorar el uso de modelos digitales para visualizar y coordinar un proyecto constructivo."
+},
+{
+nombre:"Optativa 4: Tramitología Básica en la Construcción",
+nivel:"Quinto nivel",
+descripcion:"Aborda los trámites y documentos administrativos que pueden ser necesarios para desarrollar legalmente un proyecto de construcción.",
+temas:["Licencias y permisos","Alineamiento y número oficial","Manifestaciones de construcción","Documentación técnica","Normativa aplicable","Terminación de obra"],
+aplicacion:"Permite identificar los procedimientos administrativos que acompañan el desarrollo de una obra.",
+ejemplo:"Preparar una relación de documentos necesarios para gestionar una manifestación de construcción."
+},
+{
+nombre:"Optativa 5: Programación y Control de Obra",
+nivel:"Sexto nivel",
+descripcion:"Estudia la organización de actividades y recursos necesarios para ejecutar una obra dentro de tiempos y condiciones establecidos.",
+temas:["Programa de obra","Diagrama de Gantt","Ruta crítica","Secuencia de actividades","Control de avances","Recursos y tiempos","Seguimiento de obra"],
+aplicacion:"Permite planificar los trabajos de construcción y controlar el avance de las actividades.",
+ejemplo:"Elaborar un calendario de actividades para la construcción de una vivienda."
+},
+{
+nombre:"Optativa 5: Proyecto Integral (Opción Curricular de Titulación)",
+nivel:"Sexto nivel",
+descripcion:"Se orienta al desarrollo e integración de conocimientos adquiridos durante la formación profesional en un proyecto constructivo.",
+temas:["Planteamiento del proyecto","Investigación","Diseño","Planos técnicos","Cuantificación","Presupuesto","Presentación del proyecto"],
+aplicacion:"Permite integrar distintas áreas de la construcción en una propuesta técnica que demuestre las competencias adquiridas.",
+ejemplo:"Desarrollar un proyecto de casa habitación que incluya planos, instalaciones, cuantificaciones y presupuesto."
+}
+]
+}
+
+];
+
+// CREAR AUTOMÁTICAMENTE LAS TARJETAS
+const contenedor = document.getElementById("contenedorMaterias");
+
+grupos.forEach((grupo, indice) => {
+    const seccion = document.createElement("div");
+    seccion.className = "grupo " + grupo.clase;
+
+    seccion.innerHTML = `
+        <h3>${grupo.nombre}</h3>
+        <p>${grupo.descripcion}</p>
+        <div class="grid"></div>
+    `;
+
+    const grid = seccion.querySelector(".grid");
+
+    grupo.materias.forEach((materia, i) => {
+        const tarjeta = document.createElement("div");
+        tarjeta.className = "materia";
+
+        tarjeta.innerHTML = `
+            <span class="numero">${materia.nivel.toUpperCase()}</span>
+            <h4>${materia.nombre}</h4>
+            <p>${materia.descripcion.substring(0,105)}...</p>
+            <button type="button">CONOCER MATERIA →</button>
+        `;
+
+        tarjeta.addEventListener("click", () => {
+            abrirModal(materia);
+        });
+
+        grid.appendChild(tarjeta);
+    });
+
+    contenedor.appendChild(seccion);
+});
+
+// MOSTRAR INFORMACIÓN
+function abrirModal(materia) {
+    document.getElementById("modalNivel").textContent = materia.nivel;
+    document.getElementById("modalTitulo").textContent = materia.nombre;
+    document.getElementById("modalDescripcion").textContent = materia.descripcion;
+    document.getElementById("modalAplicacion").textContent = materia.aplicacion;
+    document.getElementById("modalEjemplo").textContent = materia.ejemplo;
+
+    const lista = document.getElementById("modalTemas");
+    lista.innerHTML = "";
+
+    materia.temas.forEach(tema => {
+        const li = document.createElement("li");
+        li.textContent = tema;
+        lista.appendChild(li);
+    });
+
+    document.getElementById("modal").style.display = "block";
+    document.body.style.overflow = "hidden";
+}
+
+function cerrarModal() {
+    document.getElementById("modal").style.display = "none";
+    document.body.style.overflow = "auto";
+}
+
+document.getElementById("modal").addEventListener("click", function(e) {
+    if(e.target === this) cerrarModal();
+});
+
+document.addEventListener("keydown", function(e) {
+    if(e.key === "Escape") cerrarModal();
+});
+</script>
+
+</body>
+</html>
